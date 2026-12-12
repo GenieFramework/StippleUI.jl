@@ -55,3 +55,20 @@ end
     
     @test prettify("<template #[`body-cell-\${col}`]=props>test</template>") == "<template #[`body-cell-\${col}`]=\"props\">\n    test\n</template>"
     end
+
+@testset "Layout tags in HTML templates" begin
+    context = Module()
+    Core.eval(context, :(using Stipple, StippleUI))
+    template = """
+    <q-layout view="hHh Lpr lff">
+        <q-header><q-toolbar><q-toolbar-title>Title</q-toolbar-title></q-toolbar></q-header>
+        <q-page-container><q-page>Content<q-page-sticky>Sticky</q-page-sticky><q-page-scroller>Up</q-page-scroller></q-page></q-page-container>
+        <q-footer>Footer</q-footer>
+    </q-layout>
+    """
+    html = join(Base.invokelatest(Stipple.Genie.Renderer.Html.render(template; context)))
+    for tag in ["q-layout", "q-header", "q-page-container", "q-page", "q-page-sticky", "q-page-scroller", "q-footer"]
+        @test occursin("<$tag", html)
+    end
+    @test !occursin("Error rendering element", html)
+end

@@ -6,9 +6,12 @@ import ..Genie.Renderer.Html: HTMLString, normal_element, register_normal_elemen
 export layout, page_container, page, page_sticky
 
 register_normal_element("q__layout", context = @__MODULE__)
+register_normal_element("q__header", context = @__MODULE__)
+register_normal_element("q__footer", context = @__MODULE__)
 register_normal_element("q__page__container", context = @__MODULE__)
 register_normal_element("q__page", context = @__MODULE__)
 register_normal_element("q__page__sticky", context = @__MODULE__)
+register_normal_element("q__page__scroller", context = @__MODULE__)
 
 
 function layout(args...; kwargs...)

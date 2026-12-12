@@ -154,6 +154,7 @@ import .Tables: tr, td
 @reexport using .Videos
 
 export page_container, page_sticky # from Layouts
+export q__layout, q__header, q__footer, q__page__container, q__page, q__page__sticky, q__page__scroller
 
 #===#
 
