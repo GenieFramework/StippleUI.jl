@@ -14,6 +14,10 @@ using Stipple
     dt_target = DataTable(deepcopy(df))
     empty!(dt_target.data)
     @test Stipple.convertvalue(R(dt_target), dict).data == dt.data
+
+    dt.opts.columnspecs["a"] = Stipple.opts(format = jsfunction"val => val.toFixed(2)")
+    @test Stipple.json(Stipple.jsrender([dt, dt], :tables)) == Stipple.json([Stipple.jsrender(dt, :tables), Stipple.jsrender(dt, :tables)])
+    @test occursin("\"format\":function(val)", Stipple.json(Stipple.jsrender([dt], :tables)))
 end
 
 @testset "Parsers" begin
