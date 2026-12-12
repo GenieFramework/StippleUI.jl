@@ -869,6 +869,8 @@ function Stipple.jsrender(t::T, args...) where {T<:DataTable}
     rt
 end
 
+Stipple.jsrender(tables::AbstractArray{<:DataTable}, args...) = [Stipple.jsrender(t, args...) for t in tables]
+
 # function to autogenerate entries for js_mounted to make Tables from Quasar1 compatible with tables from Quasar2
 # Background: the field 'data' has been renamed to 'rows' in Quasar 2
 # This function autogenerates entries that set the 'data' field of tables to the 'rows' field. As Vue3's mechanism
