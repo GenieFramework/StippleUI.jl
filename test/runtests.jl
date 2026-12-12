@@ -55,3 +55,13 @@ end
     
     @test prettify("<template #[`body-cell-\${col}`]=props>test</template>") == "<template #[`body-cell-\${col}`]=\"props\">\n    test\n</template>"
     end
+
+@testset "DateRange parsing" begin
+    using Dates
+    span(dr::DateRange) = (dr.start, dr.stop)
+    dr = DateRange(Date(2024, 1, 1), Date(2024, 1, 4))
+    @test span(Stipple.convertvalue(R(dr), Dict{String,Any}("from" => "2024-02-03", "to" => "2024-02-05"))) == (Date(2024, 2, 3), Date(2024, 2, 5))
+    @test span(Stipple.convertvalue(R(dr), "2024-02-20")) == (Date(2024, 2, 20), Date(2024, 2, 20))
+    drs = Stipple.convertvalue(R([dr]), Any[Dict{String,Any}("from" => "2024-02-03", "to" => "2024-02-05"), "2024-02-20"])
+    @test span.(drs) == [(Date(2024, 2, 3), Date(2024, 2, 5)), (Date(2024, 2, 20), Date(2024, 2, 20))]
+end
