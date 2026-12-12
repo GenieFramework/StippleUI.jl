@@ -55,3 +55,10 @@ end
     
     @test prettify("<template #[`body-cell-\${col}`]=props>test</template>") == "<template #[`body-cell-\${col}`]=\"props\">\n    test\n</template>"
     end
+
+@testset "Tree attributes" begin
+    html = tree(nodes = :nodes, nodekey = "id", labelkey = "name", childrenkey = "kids", tickstrategy = "leaf", defaultexpandall = true)
+    for attr in ["node-key=\"id\"", "label-key=\"name\"", "children-key=\"kids\"", "tick-strategy=\"leaf\"", "default-expand-all"]
+        @test occursin(attr, html)
+    end
+end
