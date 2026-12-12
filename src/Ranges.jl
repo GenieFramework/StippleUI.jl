@@ -15,11 +15,25 @@ register_normal_element("q__slider", context = @__MODULE__)
 # this means that we need to use UnitRange on the Julia side and do the stepping in Quasar
 # so no StepRange is allowed here
 Base.@kwdef mutable struct RangeData{T}
-  range::UnitRange{T}
+  range::Union{UnitRange{T}, LinRange{T}}
+
+  RangeData{T}(range::Union{UnitRange{T}, LinRange{T}}) where T = new{T}(range)
 end
 
-RangeData(min::Number, max::Number) = RangeData(UnitRange(min, max))
-RangeData(ar::AbstractRange) = RangeData(UnitRange(minimum(ar), maximum(ar)))
+RangeData(range::UnitRange{T}) where T = RangeData{T}(range)
+RangeData(range::LinRange{T}) where T = RangeData{T}(range)
+
+# A UnitRange always ends a whole number of units after its start, so a
+# non-integer bound pair that does not fit is kept exact as a two-point LinRange.
+function rangedata_range(min::T, max::T) where T
+  ur = UnitRange(min, max)
+  T <: Integer || last(ur) == max ? ur : LinRange(min, max, 2)
+end
+
+RangeData(min::Number, max::Number) = RangeData(rangedata_range(promote(min, max)...))
+RangeData{T}(min::Number, max::Number) where T = RangeData{T}(rangedata_range(T(min), T(max)))
+RangeData(ar::AbstractRange) = RangeData(minimum(ar), maximum(ar))
+RangeData{T}(ar::AbstractRange) where T = RangeData{T}(minimum(ar), maximum(ar))
 
 const QRangeType = Union{Symbol, String, Real}
 struct QRange <: AbstractRange{QRangeType}
