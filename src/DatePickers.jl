@@ -140,4 +140,9 @@ function Stipple.stipple_parse(::Type{DateRange}, d::AbstractDict{String,Any})
   DateRange(Date(d["from"]), Date(d["to"]))
 end
 
+# a range picker reports a range of a single day as a plain date string
+function Stipple.stipple_parse(::Type{DateRange}, d::AbstractString)
+  DateRange(Date(d), Date(d))
+end
+
 end
